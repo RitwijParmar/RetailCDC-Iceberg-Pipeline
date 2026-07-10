@@ -9,6 +9,7 @@ This project targets the operational pattern where an OLTP retail order database
 - Use the source LSN as the ordering field for deterministic replay.
 - Treat delete records as first-class events, not as missing rows.
 - Keep failed or invalid records out of the Iceberg sink and send them to a dead-letter path.
+- Use Redpanda as the Kafka-compatible broker so the local stack stays small while preserving the same topic and consumer semantics used by managed Kafka services.
 
 ## Iceberg Table Strategy
 

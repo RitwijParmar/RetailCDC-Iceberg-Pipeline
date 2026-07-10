@@ -1,6 +1,6 @@
 # RetailCDC Iceberg Pipeline
 
-RetailCDC Iceberg Pipeline is an end-to-end change data capture project for retail order data. It models a production-style flow from PostgreSQL OLTP tables into Kafka-compatible topics and Apache Iceberg analytics tables, with deterministic merge semantics, data quality checks, and benchmarked change-apply logic.
+RetailCDC Iceberg Pipeline is an end-to-end change data capture project for retail order data. It models a production-style flow from PostgreSQL OLTP tables into Redpanda topics using the Kafka protocol and Apache Iceberg analytics tables, with deterministic merge semantics, data quality checks, and benchmarked change-apply logic.
 
 The project is designed for data engineering roles where the important signal is not just "I used Kafka," but whether the pipeline handles ordering, deletes, schema contracts, dedupe, late events, and reproducible analytics tables.
 
@@ -10,7 +10,7 @@ The project is designed for data engineering roles where the important signal is
 flowchart LR
     PG["PostgreSQL orders DB"] --> WAL["Logical replication / WAL"]
     WAL --> DBZ["Debezium connector"]
-    DBZ --> KAFKA["Kafka / Redpanda topics"]
+    DBZ --> KAFKA["Redpanda topics using the Kafka protocol"]
     KAFKA --> SPARK["Spark Structured Streaming"]
     SPARK --> ICEBERG["Apache Iceberg tables"]
     ICEBERG --> GOLD["Gold order, customer, and product marts"]
@@ -19,12 +19,12 @@ flowchart LR
 
 ## What It Implements
 
-- PostgreSQL order, order item, customer, product, and payment schemas
+- PostgreSQL customer, product, order, order item, and payment schemas
 - Debezium-style CDC message normalization for `c`, `u`, `d`, and snapshot events
 - Deterministic last-write-wins merge logic using `source_lsn` and `event_ts`
 - Idempotent upsert/delete handling for replayable micro-batches
 - Data quality checks for primary keys, null keys, invalid operation codes, and stale updates
-- Spark-to-Iceberg job skeleton with checkpointing, topic options, and table write strategy
+- Spark Structured Streaming to Iceberg job skeleton with checkpointing, topic options, and table write strategy
 - Local benchmark script that generates synthetic CDC events and measures change-apply throughput
 - GitHub Actions CI for unit tests and static checks
 
@@ -80,9 +80,9 @@ Gold outputs:
 ## Repository Layout
 
 ```text
-configs/                 Debezium connector and topic configs
+configs/                 Debezium connector and Redpanda topic configs
 sql/                     OLTP schemas and seed data
-src/retail_cdc/          CDC normalization, merge, quality, Spark sink
+src/retail_cdc/          CDC normalization, merge, quality, and Spark sink
 scripts/                 Reproducible benchmark
 tests/                   Unit tests for merge semantics and quality checks
 docs/                    Architecture and benchmark notes
