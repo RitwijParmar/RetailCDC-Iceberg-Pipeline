@@ -1,0 +1,17 @@
+README.md
+pyproject.toml
+setup.py
+src/retail_cdc/__init__.py
+src/retail_cdc/apply_changes.py
+src/retail_cdc/generate_events.py
+src/retail_cdc/models.py
+src/retail_cdc/normalize.py
+src/retail_cdc/quality.py
+src/retail_cdc/spark_iceberg_sink.py
+src/retailcdc_iceberg_pipeline.egg-info/PKG-INFO
+src/retailcdc_iceberg_pipeline.egg-info/SOURCES.txt
+src/retailcdc_iceberg_pipeline.egg-info/dependency_links.txt
+src/retailcdc_iceberg_pipeline.egg-info/requires.txt
+src/retailcdc_iceberg_pipeline.egg-info/top_level.txt
+tests/test_apply_changes.py
+tests/test_quality.py

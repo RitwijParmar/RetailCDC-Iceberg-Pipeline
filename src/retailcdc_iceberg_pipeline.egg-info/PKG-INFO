@@ -1,0 +1,8 @@
+Metadata-Version: 2.4
+Name: retailcdc-iceberg-pipeline
+Version: 0.1.0
+Summary: Retail CDC pipeline with Debezium-style envelopes, Kafka/Spark/Iceberg design, quality checks, and benchmarks.
+Requires-Python: >=3.10
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"
+Requires-Dist: ruff>=0.5.0; extra == "dev"

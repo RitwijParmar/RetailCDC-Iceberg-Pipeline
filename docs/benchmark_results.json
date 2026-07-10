@@ -1,0 +1,9 @@
+{
+  "events": 250000,
+  "keys": 50000,
+  "duration_seconds": 0.5209,
+  "events_per_second": 479976,
+  "final_rows": 47181,
+  "delete_events": 9999,
+  "stale_events_skipped": 0
+}
